@@ -1,6 +1,8 @@
 module github.com/kakebarai/wallet-backend
 
-go 1.21
+go 1.25
+
+toolchain go1.25.0
 
 require (
 	github.com/gin-gonic/gin v1.9.1
