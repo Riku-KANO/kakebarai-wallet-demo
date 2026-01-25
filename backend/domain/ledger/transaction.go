@@ -81,7 +81,13 @@ func (t *Transaction) Post() error {
 }
 
 func (t *Transaction) IsBalanced() bool {
-	var totalDebit, totalCredit common.Money
+	if len(t.Entries) == 0 {
+		return true
+	}
+
+	// Initialize with the currency from the first entry
+	totalDebit := common.NewMoney(0, t.Entries[0].Amount.Currency)
+	totalCredit := common.NewMoney(0, t.Entries[0].Amount.Currency)
 
 	for _, entry := range t.Entries {
 		if entry.Type == EntryTypeDebit {

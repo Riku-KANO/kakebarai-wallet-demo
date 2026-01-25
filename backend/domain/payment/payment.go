@@ -94,13 +94,15 @@ func (p *Payment) ProcessRefund(amount common.Money) error {
 		return err
 	}
 
-	if newRefunded.Subtract(p.Amount).IsPositive() {
+	diff, _ := newRefunded.Subtract(p.Amount)
+	if diff.IsPositive() {
 		return ErrRefundExceedsPayment
 	}
 
 	p.RefundedAmount = newRefunded
 
-	if p.RefundedAmount.Subtract(p.Amount).IsZero() {
+	diff2, _ := p.RefundedAmount.Subtract(p.Amount)
+	if diff2.IsZero() {
 		p.Status = PaymentStatusRefunded
 	} else {
 		p.Status = PaymentStatusPartiallyRefunded

@@ -46,7 +46,8 @@ func (w *Wallet) CanWithdraw(amount common.Money) bool {
 	if w.Status != WalletStatusActive {
 		return false
 	}
-	return !w.AvailableBalance.Subtract(amount).IsNegative()
+	result, _ := w.AvailableBalance.Subtract(amount)
+	return !result.IsNegative()
 }
 
 func (w *Wallet) Deposit(amount common.Money) error {
@@ -98,7 +99,8 @@ func (w *Wallet) Hold(amount common.Money) error {
 }
 
 func (w *Wallet) ReleaseHold(amount common.Money) error {
-	if w.HeldBalance.Subtract(amount).IsNegative() {
+	result, _ := w.HeldBalance.Subtract(amount)
+	if result.IsNegative() {
 		return ErrInsufficientHeldBalance
 	}
 
